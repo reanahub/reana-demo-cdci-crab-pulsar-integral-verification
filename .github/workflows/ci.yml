@@ -15,20 +15,20 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Validate workflow spec
+        uses: reanahub/reana-github-actions/local-validate@v1
+        with:
+          reana_specs: reana.yaml
+
+      - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: 3.12
 
-      - name: Install Python dependencies
+      - name: Validate CWL files
         run: |
-          pip install --upgrade pip
           pip install cwltool
-          pip install reana-client
-          pip install reana-commons
-
-      - name: Validate workflow
-        run: make validate
+          cwltool --validate workflow/cwl/crab.cwl
 
   format-prettier:
     runs-on: ubuntu-24.04
