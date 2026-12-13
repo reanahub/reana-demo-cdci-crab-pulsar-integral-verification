@@ -2,7 +2,6 @@ astropy
 diskcache
 
 pillow
-sentry-sdk==0.7.10
 
 jsonschema==2.6.0
 astroquery
